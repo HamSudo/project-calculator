@@ -16,3 +16,32 @@ function divide(...numbers) {
     if (numbers.slice(1).includes(0)) return "ERROR! Can't divide by Zero";
     return numbers.reduce((result, number) => result / number);
 };
+
+let leftSide;
+let rightSide;
+let operator;
+
+function operate(ls, op, rs) {
+    ls = parseFloat(ls);
+    rs = parseFloat(rs);
+    switch (op) {
+        case '+':
+            return add(ls, rs);
+            break;
+        
+        case '-':
+            return subtract(ls, rs);
+            break;
+
+        case '*':
+            return multiply(ls, rs);
+            break;
+
+        case '/':
+            return divide(ls, rs);
+            break;
+
+        default: 
+            return 'Please use an operator to complete the operation';
+    }
+}
