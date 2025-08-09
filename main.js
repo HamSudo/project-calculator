@@ -63,8 +63,13 @@ const display = document.querySelector("#display");
 
 numbers.forEach(number => number.addEventListener("click", (e) => {
     if (!operator) leftSide += e.target.textContent
+    else if (operator === '=') {
+        clear.dispatchEvent(new Event("click"));
+        leftSide = e.target.textContent;
+    } 
     else rightSide += e.target.textContent;
     display.textContent += e.target.textContent;
+
 }))
 
 operators.forEach(op => op.addEventListener("click", (e) => {
@@ -72,6 +77,7 @@ operators.forEach(op => op.addEventListener("click", (e) => {
     if (e.target.textContent === '=') {
         display.textContent = leftSide = operate(leftSide, operator, rightSide);
         rightSide = '';
+        operator = '=';
     }
     else if (operator !== ''){
         if (endsWithOperator && !rightSide) {
