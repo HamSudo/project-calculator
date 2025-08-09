@@ -21,6 +21,8 @@ body {
     border-radius: 12px;
     height: 80px;
     margin: 4px;
+    padding: 8px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 .line {
@@ -34,7 +36,8 @@ button {
 }
 
 .operator,
-.number {
+.number,
+.dot {
     flex: 1;
 }
 
@@ -43,12 +46,8 @@ button {
     color: #000;
 }
 
-.special {
-    background-color: #e0e0e0;
-    color: #000;
-}
-
-.operator {
+.operator,
+.dot {
     background-color: #f9a825;
     color: #fff;
 }

@@ -13,35 +13,84 @@ function multiply(...numbers) {
 
 function divide(...numbers) {
     if (numbers.length === 0) return 0;
-    if (numbers.slice(1).includes(0)) return "ERROR! Can't divide by Zero";
-    return numbers.reduce((result, number) => result / number);
+    if (numbers.slice(1).includes(0)) return "ERROR! Can't divide by Zero"
+    else return numbers.reduce((result, number) => result / number);
 };
 
-let leftSide;
-let rightSide;
-let operator;
+let leftSide = '';
+let rightSide = '';
+let operator = '';
 
 function operate(ls, op, rs) {
     ls = parseFloat(ls);
     rs = parseFloat(rs);
+    // console.log(`ls is ${ls}, rs is ${rs}, op is ${op}`)
+    let result;
     switch (op) {
         case '+':
-            return add(ls, rs);
+            result = add(ls, rs);
             break;
         
         case '-':
-            return subtract(ls, rs);
+            result = subtract(ls, rs);
             break;
 
         case '*':
-            return multiply(ls, rs);
+            result = multiply(ls, rs);
             break;
 
         case '/':
-            return divide(ls, rs);
+            result = divide(ls, rs);
+            if (typeof result === 'string') return result;
             break;
 
         default: 
-            return 'Please use an operator to complete the operation';
+            return 'Please make sure you have entered 2 numbers and an operator.';
     }
+
+    return Math.round(result*100) / 100;
 }
+
+function endsWithOperator () {
+    const ops = ['+', '-', '*', '/'];
+    return ops.some(one => display.textContent.endsWith(one));
+}
+
+const numbers = document.querySelectorAll(".number, .dot");
+const operators = document.querySelectorAll(".operator");
+const clear = document.querySelector(".clear")
+const display = document.querySelector("#display");
+
+numbers.forEach(number => number.addEventListener("click", (e) => {
+    if (!operator) leftSide += e.target.textContent
+    else rightSide += e.target.textContent;
+    display.textContent += e.target.textContent;
+}))
+
+operators.forEach(op => op.addEventListener("click", (e) => {
+    // console.log(`left is ${leftSide}, right is ${rightSide}, operator is ${operator}`)
+    if (e.target.textContent === '=') {
+        display.textContent = leftSide = operate(leftSide, operator, rightSide);
+        rightSide = '';
+    }
+    else if (operator !== ''){
+        if (endsWithOperator && !rightSide) {
+            operator = e.target.textContent;
+            display.textContent += operator;
+        }   
+        else {
+            display.textContent = leftSide = operate(leftSide, operator, rightSide);
+            operator = e.target.textContent;
+            rightSide = '';
+            display.textContent += operator;
+        }
+    } else {
+        operator = e.target.textContent;
+        display.textContent += operator;
+    }
+}))
+
+clear.addEventListener("click", () => {
+    display.textContent = leftSide = rightSide = operator = '';
+})
+
