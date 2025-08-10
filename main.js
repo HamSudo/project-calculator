@@ -60,6 +60,7 @@ const numbers = document.querySelectorAll(".number, .dot");
 const operators = document.querySelectorAll(".operator");
 const clear = document.querySelector(".clear")
 const display = document.querySelector("#display");
+const dot = document.querySelector('.dot');
 
 numbers.forEach(number => number.addEventListener("click", (e) => {
     if (!operator) leftSide += e.target.textContent
@@ -94,9 +95,14 @@ operators.forEach(op => op.addEventListener("click", (e) => {
         operator = e.target.textContent;
         display.textContent += operator;
     }
+    dot.disabled = false;
 }))
 
 clear.addEventListener("click", () => {
     display.textContent = leftSide = rightSide = operator = '';
+    dot.disabled = false;
 })
 
+dot.addEventListener("click", (e) => {
+    if (display.textContent.includes('.')) dot.disabled = true
+})
