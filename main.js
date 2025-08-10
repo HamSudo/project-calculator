@@ -119,3 +119,19 @@ backspace.addEventListener("click", () => {
 dot.addEventListener("click", (e) => {
     if (display.textContent.includes('.')) dot.disabled = true
 })
+
+// Keyboard Support
+
+document.addEventListener("keydown", (e) => {
+    let key = e.key;
+    const keys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '8', '9', 
+        '=', '-', '+', '*', '/', '.', 'Escape', 'Backspace', 'Enter', 'c', 'C']
+    
+    if (keys.includes(key)) {
+        if (key === 'Escape' || key === 'c' || key === 'C') key = 'clear'
+        else if (key === 'Enter') key = '=';
+        const button = document.querySelector(`[data-key="${key}"]`);
+        button.dispatchEvent(new Event('click'));
+    }
+
+})
