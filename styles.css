@@ -56,8 +56,13 @@ button {
     flex: 2;
 }
 
-.clear {
-    flex: 3;
+.clear,
+.backspace {
+    flex: 1;
     background-color: #8d6e63;
     color: #fff;
+}
+
+.backspace {
+    flex: 2.3;
 }

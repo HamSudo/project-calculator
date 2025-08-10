@@ -17,10 +17,6 @@ function divide(...numbers) {
     else return numbers.reduce((result, number) => result / number);
 };
 
-let leftSide = '';
-let rightSide = '';
-let operator = '';
-
 function operate(ls, op, rs) {
     ls = parseFloat(ls);
     rs = parseFloat(rs);
@@ -49,18 +45,28 @@ function operate(ls, op, rs) {
     }
 
     return Math.round(result*100) / 100;
-}
+};
 
 function endsWithOperator () {
     const ops = ['+', '-', '*', '/'];
     return ops.some(one => display.textContent.endsWith(one));
-}
+};
 
+function deleteLastChar(string) {
+    return string.slice(0, -1); 
+} 
+
+
+let leftSide = '';
+let rightSide = '';
+let operator = '';
 const numbers = document.querySelectorAll(".number, .dot");
 const operators = document.querySelectorAll(".operator");
 const clear = document.querySelector(".clear")
 const display = document.querySelector("#display");
 const dot = document.querySelector('.dot');
+const backspace = document.querySelector(".backspace");
+
 
 numbers.forEach(number => number.addEventListener("click", (e) => {
     if (!operator) leftSide += e.target.textContent
@@ -101,6 +107,13 @@ operators.forEach(op => op.addEventListener("click", (e) => {
 clear.addEventListener("click", () => {
     display.textContent = leftSide = rightSide = operator = '';
     dot.disabled = false;
+})
+
+backspace.addEventListener("click", () => {
+    display.textContent = display.textContent.slice(0 , -1);
+    if (rightSide) rightSide = deleteLastChar(rightSide)
+    else if (operator) operator = deleteLastChar(operator)
+    else leftSide = deleteLastChar(leftSide);
 })
 
 dot.addEventListener("click", (e) => {
